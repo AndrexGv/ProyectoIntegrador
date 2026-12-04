@@ -4,7 +4,7 @@
 <br> Alejandra Abigail Knaudt Garcia
 <br> Nicole Cameli Chavez Ajhuacho
 <br> <ins>**Descripción**</ins>
-<br> El proyecto integrador consiste en el desarrollo de un sistema informático centralizado para la Fundación Narices Frías Refugio Gamaliel en Cochabamba, elaborado por estudiantes de Ingeniería de Sistemas de la Universidad Privada Franz Tamayo (UNIFRANZ).
+<br> El proyecto integrador consiste en el desarrollo de un sistema de gestión para la Fundación Narices Frías Refugio Gamaliel en Cochabamba, elaborado por estudiantes de Ingeniería de Sistemas de la Universidad Privada Franz Tamayo (UNIFRANZ).
 <br> <ins>**Requerimientos Funcionales y No Funcionales**</ins>
 <br> **Requerimientos Funcionales**
 <br> 1. Formulario de registro de animales rescatados: Permitir el ingreso y almacenamiento
