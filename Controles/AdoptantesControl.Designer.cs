@@ -38,7 +38,7 @@ namespace NaricesFriasUI.Controles
 
         private void InitializeComponent()
         {
-            DataGridViewCellStyle dataGridViewCellStyle1 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle2 = new DataGridViewCellStyle();
             lblTitulo = new Label();
             lblDescripcion = new Label();
             panelBusqueda = new Panel();
@@ -328,6 +328,7 @@ namespace NaricesFriasUI.Controles
             lblListado.Size = new Size(72, 15);
             lblListado.TabIndex = 6;
             lblListado.Text = "REGISTROS";
+            lblListado.Click += lblListado_Click;
             // 
             // dgvAdoptantes
             // 
@@ -337,10 +338,10 @@ namespace NaricesFriasUI.Controles
             dgvAdoptantes.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
             dgvAdoptantes.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
             dgvAdoptantes.BackgroundColor = Color.White;
-            dataGridViewCellStyle1.BackColor = Color.FromArgb(31, 58, 95);
-            dataGridViewCellStyle1.Font = new Font("Segoe UI", 8.5F, FontStyle.Bold);
-            dataGridViewCellStyle1.ForeColor = Color.White;
-            dgvAdoptantes.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle1;
+            dataGridViewCellStyle2.BackColor = Color.FromArgb(31, 58, 95);
+            dataGridViewCellStyle2.Font = new Font("Segoe UI", 8.5F, FontStyle.Bold);
+            dataGridViewCellStyle2.ForeColor = Color.White;
+            dgvAdoptantes.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle2;
             dgvAdoptantes.ColumnHeadersHeight = 32;
             dgvAdoptantes.EnableHeadersVisualStyles = false;
             dgvAdoptantes.GridColor = Color.FromArgb(222, 227, 233);
@@ -352,6 +353,7 @@ namespace NaricesFriasUI.Controles
             dgvAdoptantes.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
             dgvAdoptantes.Size = new Size(742, 130);
             dgvAdoptantes.TabIndex = 7;
+            dgvAdoptantes.CellContentClick += dgvAdoptantes_CellContentClick;
             // 
             // AdoptantesControl
             // 

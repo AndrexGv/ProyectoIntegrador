@@ -16,5 +16,10 @@ namespace NaricesFriasUI.Controles
             lblTotalMascotas.Text = mascotas.ToString();
             lblTotalCitas.Text = citas.ToString();
         }
+
+        private void dgvReportes_CellContentClick(object sender, DataGridViewCellEventArgs e)
+        {
+
+        }
     }
 }

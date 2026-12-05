@@ -43,7 +43,7 @@ namespace NaricesFriasUI.Forms
             // 
             // panelEncabezado
             // 
-            panelEncabezado.BackColor = Color.FromArgb(31, 58, 95);
+            panelEncabezado.BackColor = Color.FromArgb(232, 106, 23);
             panelEncabezado.Controls.Add(lblSesion);
             panelEncabezado.Controls.Add(lblApp);
             panelEncabezado.Dock = DockStyle.Top;
@@ -77,7 +77,7 @@ namespace NaricesFriasUI.Forms
             // 
             // panelMenu
             // 
-            panelMenu.BackColor = Color.FromArgb(31, 58, 95);
+            panelMenu.BackColor = Color.FromArgb(232, 106, 23);
             panelMenu.Controls.Add(btnSalir);
             panelMenu.Controls.Add(btnReportes);
             panelMenu.Controls.Add(btnCitas);
@@ -92,7 +92,7 @@ namespace NaricesFriasUI.Forms
             // 
             // btnSalir
             // 
-            btnSalir.BackColor = Color.FromArgb(31, 58, 95);
+            btnSalir.BackColor = Color.FromArgb(192, 64, 0);
             btnSalir.Cursor = Cursors.Hand;
             btnSalir.Dock = DockStyle.Bottom;
             btnSalir.FlatAppearance.BorderSize = 0;
@@ -112,7 +112,7 @@ namespace NaricesFriasUI.Forms
             // 
             // btnReportes
             // 
-            btnReportes.BackColor = Color.FromArgb(31, 58, 95);
+            btnReportes.BackColor = Color.FromArgb(232, 106, 23);
             btnReportes.Cursor = Cursors.Hand;
             btnReportes.Dock = DockStyle.Top;
             btnReportes.FlatAppearance.BorderSize = 0;
@@ -132,7 +132,7 @@ namespace NaricesFriasUI.Forms
             // 
             // btnCitas
             // 
-            btnCitas.BackColor = Color.FromArgb(31, 58, 95);
+            btnCitas.BackColor = Color.FromArgb(232, 106, 23);
             btnCitas.Cursor = Cursors.Hand;
             btnCitas.Dock = DockStyle.Top;
             btnCitas.FlatAppearance.BorderSize = 0;
@@ -152,7 +152,7 @@ namespace NaricesFriasUI.Forms
             // 
             // btnMascotas
             // 
-            btnMascotas.BackColor = Color.FromArgb(31, 58, 95);
+            btnMascotas.BackColor = Color.FromArgb(232, 106, 23);
             btnMascotas.Cursor = Cursors.Hand;
             btnMascotas.Dock = DockStyle.Top;
             btnMascotas.FlatAppearance.BorderSize = 0;
@@ -172,7 +172,7 @@ namespace NaricesFriasUI.Forms
             // 
             // btnAdoptantes
             // 
-            btnAdoptantes.BackColor = Color.FromArgb(31, 58, 95);
+            btnAdoptantes.BackColor = Color.FromArgb(232, 106, 23);
             btnAdoptantes.Cursor = Cursors.Hand;
             btnAdoptantes.Dock = DockStyle.Top;
             btnAdoptantes.FlatAppearance.BorderSize = 0;
@@ -192,7 +192,7 @@ namespace NaricesFriasUI.Forms
             // 
             // btnInicio
             // 
-            btnInicio.BackColor = Color.FromArgb(31, 58, 95);
+            btnInicio.BackColor = Color.FromArgb(232, 106, 23);
             btnInicio.Cursor = Cursors.Hand;
             btnInicio.Dock = DockStyle.Top;
             btnInicio.FlatAppearance.BorderSize = 0;

@@ -196,6 +196,7 @@ namespace NaricesFriasUI.Controles
             txtNombreMascota.Name = "txtNombreMascota";
             txtNombreMascota.Size = new Size(210, 23);
             txtNombreMascota.TabIndex = 1;
+            txtNombreMascota.TextChanged += txtNombreMascota_TextChanged;
             // 
             // lblEspecie
             // 

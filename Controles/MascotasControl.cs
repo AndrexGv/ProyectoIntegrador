@@ -31,5 +31,10 @@ namespace NaricesFriasUI.Controles
             else if (cboAdoptante.Items.Count > 0)
                 cboAdoptante.SelectedIndex = 0;
         }
+
+        private void txtNombreMascota_TextChanged(object sender, EventArgs e)
+        {
+
+        }
     }
 }

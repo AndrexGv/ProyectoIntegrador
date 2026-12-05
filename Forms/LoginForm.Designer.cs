@@ -120,7 +120,7 @@ namespace NaricesFriasUI.Forms
             cboRol.DropDownStyle = ComboBoxStyle.DropDownList;
             cboRol.Font = new Font("Segoe UI", 10.5F, FontStyle.Regular, GraphicsUnit.Point, 0);
             cboRol.FormattingEnabled = true;
-            cboRol.Items.AddRange(new object[] { "Empleado", "Administrador" });
+            cboRol.Items.AddRange(new object[] { "Administrador", "Voluntario" });
             cboRol.Location = new Point(24, 242);
             cboRol.Name = "cboRol";
             cboRol.Size = new Size(292, 27);

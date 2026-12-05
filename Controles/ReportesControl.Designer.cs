@@ -207,6 +207,7 @@ namespace NaricesFriasUI.Controles
             dgvReportes.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
             dgvReportes.Size = new Size(742, 230);
             dgvReportes.TabIndex = 6;
+            dgvReportes.CellContentClick += dgvReportes_CellContentClick;
             // 
             // btnActualizar
             // 

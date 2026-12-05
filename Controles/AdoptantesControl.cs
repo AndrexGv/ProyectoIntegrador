@@ -18,5 +18,15 @@ namespace NaricesFriasUI.Controles
         public Button BotonLimpiar => btnLimpiar;
         public Button BotonGuardar => btnGuardar;
         public Button BotonEliminar => btnEliminar;
+
+        private void dgvAdoptantes_CellContentClick(object sender, DataGridViewCellEventArgs e)
+        {
+
+        }
+
+        private void lblListado_Click(object sender, EventArgs e)
+        {
+
+        }
     }
 }
