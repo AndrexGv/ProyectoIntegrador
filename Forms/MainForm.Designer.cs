@@ -7,7 +7,6 @@ namespace NaricesFriasUI.Forms
     {
         private System.ComponentModel.IContainer components = null;
         private Panel panelEncabezado;
-        private Label lblApp;
         private Label lblSesion;
         private Panel panelMenu;
         private Button btnInicio;
@@ -26,9 +25,10 @@ namespace NaricesFriasUI.Forms
 
         private void InitializeComponent()
         {
+            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(MainForm));
             panelEncabezado = new Panel();
+            pictureBox1 = new PictureBox();
             lblSesion = new Label();
-            lblApp = new Label();
             panelMenu = new Panel();
             btnSalir = new Button();
             btnReportes = new Button();
@@ -38,19 +38,31 @@ namespace NaricesFriasUI.Forms
             btnInicio = new Button();
             panelContenido = new Panel();
             panelEncabezado.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)pictureBox1).BeginInit();
             panelMenu.SuspendLayout();
             SuspendLayout();
             // 
             // panelEncabezado
             // 
-            panelEncabezado.BackColor = Color.FromArgb(232, 106, 23);
+            panelEncabezado.BackColor = Color.FromArgb(250, 87, 0);
+            panelEncabezado.Controls.Add(pictureBox1);
             panelEncabezado.Controls.Add(lblSesion);
-            panelEncabezado.Controls.Add(lblApp);
             panelEncabezado.Dock = DockStyle.Top;
             panelEncabezado.Location = new Point(0, 0);
             panelEncabezado.Name = "panelEncabezado";
             panelEncabezado.Size = new Size(1000, 64);
             panelEncabezado.TabIndex = 2;
+            // 
+            // pictureBox1
+            // 
+            pictureBox1.BackColor = Color.FromArgb(253, 232, 215);
+            pictureBox1.Image = (Image)resources.GetObject("pictureBox1.Image");
+            pictureBox1.Location = new Point(0, 0);
+            pictureBox1.Name = "pictureBox1";
+            pictureBox1.Size = new Size(200, 64);
+            pictureBox1.SizeMode = PictureBoxSizeMode.Zoom;
+            pictureBox1.TabIndex = 2;
+            pictureBox1.TabStop = false;
             // 
             // lblSesion
             // 
@@ -64,20 +76,9 @@ namespace NaricesFriasUI.Forms
             lblSesion.Text = "Usuario (Rol)";
             lblSesion.TextAlign = ContentAlignment.MiddleRight;
             // 
-            // lblApp
-            // 
-            lblApp.AutoSize = true;
-            lblApp.Font = new Font("Segoe UI", 16F, FontStyle.Bold);
-            lblApp.ForeColor = Color.White;
-            lblApp.Location = new Point(20, 15);
-            lblApp.Name = "lblApp";
-            lblApp.Size = new Size(144, 30);
-            lblApp.TabIndex = 0;
-            lblApp.Text = "Narices Frías";
-            // 
             // panelMenu
             // 
-            panelMenu.BackColor = Color.FromArgb(232, 106, 23);
+            panelMenu.BackColor = Color.FromArgb(250, 87, 0);
             panelMenu.Controls.Add(btnSalir);
             panelMenu.Controls.Add(btnReportes);
             panelMenu.Controls.Add(btnCitas);
@@ -112,7 +113,7 @@ namespace NaricesFriasUI.Forms
             // 
             // btnReportes
             // 
-            btnReportes.BackColor = Color.FromArgb(232, 106, 23);
+            btnReportes.BackColor = Color.FromArgb(250, 87, 0);
             btnReportes.Cursor = Cursors.Hand;
             btnReportes.Dock = DockStyle.Top;
             btnReportes.FlatAppearance.BorderSize = 0;
@@ -132,7 +133,7 @@ namespace NaricesFriasUI.Forms
             // 
             // btnCitas
             // 
-            btnCitas.BackColor = Color.FromArgb(232, 106, 23);
+            btnCitas.BackColor = Color.FromArgb(250, 87, 0);
             btnCitas.Cursor = Cursors.Hand;
             btnCitas.Dock = DockStyle.Top;
             btnCitas.FlatAppearance.BorderSize = 0;
@@ -152,7 +153,7 @@ namespace NaricesFriasUI.Forms
             // 
             // btnMascotas
             // 
-            btnMascotas.BackColor = Color.FromArgb(232, 106, 23);
+            btnMascotas.BackColor = Color.FromArgb(250, 87, 0);
             btnMascotas.Cursor = Cursors.Hand;
             btnMascotas.Dock = DockStyle.Top;
             btnMascotas.FlatAppearance.BorderSize = 0;
@@ -172,7 +173,7 @@ namespace NaricesFriasUI.Forms
             // 
             // btnAdoptantes
             // 
-            btnAdoptantes.BackColor = Color.FromArgb(232, 106, 23);
+            btnAdoptantes.BackColor = Color.FromArgb(250, 87, 0);
             btnAdoptantes.Cursor = Cursors.Hand;
             btnAdoptantes.Dock = DockStyle.Top;
             btnAdoptantes.FlatAppearance.BorderSize = 0;
@@ -192,7 +193,7 @@ namespace NaricesFriasUI.Forms
             // 
             // btnInicio
             // 
-            btnInicio.BackColor = Color.FromArgb(232, 106, 23);
+            btnInicio.BackColor = Color.FromArgb(250, 87, 0);
             btnInicio.Cursor = Cursors.Hand;
             btnInicio.Dock = DockStyle.Top;
             btnInicio.FlatAppearance.BorderSize = 0;
@@ -231,12 +232,14 @@ namespace NaricesFriasUI.Forms
             MinimumSize = new Size(900, 560);
             Name = "MainForm";
             StartPosition = FormStartPosition.CenterScreen;
-            Text = "Narices Frías - Sistema de gestión";
+            Text = "Naricitas - Sistema de gestión";
             Load += MainForm_Load;
             panelEncabezado.ResumeLayout(false);
-            panelEncabezado.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)pictureBox1).EndInit();
             panelMenu.ResumeLayout(false);
             ResumeLayout(false);
         }
+
+        private PictureBox pictureBox1;
     }
 }

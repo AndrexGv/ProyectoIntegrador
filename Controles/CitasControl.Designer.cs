@@ -38,7 +38,7 @@ namespace NaricesFriasUI.Controles
 
         private void InitializeComponent()
         {
-            DataGridViewCellStyle dataGridViewCellStyle5 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle1 = new DataGridViewCellStyle();
             lblTitulo = new Label();
             lblDescripcion = new Label();
             panelBusqueda = new Panel();
@@ -116,6 +116,7 @@ namespace NaricesFriasUI.Controles
             // 
             // txtBuscar
             // 
+            txtBuscar.BorderStyle = BorderStyle.FixedSingle;
             txtBuscar.Font = new Font("Segoe UI", 9F);
             txtBuscar.Location = new Point(76, 11);
             txtBuscar.Name = "txtBuscar";
@@ -184,7 +185,6 @@ namespace NaricesFriasUI.Controles
             // cboMascota
             // 
             cboMascota.DropDownStyle = ComboBoxStyle.DropDownList;
-            cboMascota.FlatStyle = FlatStyle.Flat;
             cboMascota.Font = new Font("Segoe UI", 9F);
             cboMascota.Location = new Point(15, 29);
             cboMascota.Name = "cboMascota";
@@ -205,10 +205,10 @@ namespace NaricesFriasUI.Controles
             // cboAdoptante
             // 
             cboAdoptante.DropDownStyle = ComboBoxStyle.DropDownList;
-            cboAdoptante.FlatStyle = FlatStyle.Flat;
             cboAdoptante.Font = new Font("Segoe UI", 9F);
             cboAdoptante.Location = new Point(258, 29);
             cboAdoptante.Name = "cboAdoptante";
+            cboAdoptante.RightToLeft = RightToLeft.No;
             cboAdoptante.Size = new Size(210, 23);
             cboAdoptante.TabIndex = 1;
             // 
@@ -268,7 +268,6 @@ namespace NaricesFriasUI.Controles
             // cboEstado
             // 
             cboEstado.DropDownStyle = ComboBoxStyle.DropDownList;
-            cboEstado.FlatStyle = FlatStyle.Flat;
             cboEstado.Font = new Font("Segoe UI", 9F);
             cboEstado.Items.AddRange(new object[] { "Pendiente", "Confirmada", "Completada", "Cancelada" });
             cboEstado.Location = new Point(258, 87);
@@ -337,10 +336,10 @@ namespace NaricesFriasUI.Controles
             dgvCitas.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
             dgvCitas.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
             dgvCitas.BackgroundColor = Color.White;
-            dataGridViewCellStyle5.BackColor = Color.FromArgb(31, 58, 95);
-            dataGridViewCellStyle5.Font = new Font("Segoe UI", 8.5F, FontStyle.Bold);
-            dataGridViewCellStyle5.ForeColor = Color.White;
-            dgvCitas.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle5;
+            dataGridViewCellStyle1.BackColor = Color.FromArgb(31, 58, 95);
+            dataGridViewCellStyle1.Font = new Font("Segoe UI", 8.5F, FontStyle.Bold);
+            dataGridViewCellStyle1.ForeColor = Color.White;
+            dgvCitas.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle1;
             dgvCitas.ColumnHeadersHeight = 32;
             dgvCitas.EnableHeadersVisualStyles = false;
             dgvCitas.GridColor = Color.FromArgb(222, 227, 233);

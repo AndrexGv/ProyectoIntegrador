@@ -121,6 +121,7 @@ namespace NaricesFriasUI.Controles
             // 
             // txtBuscar
             // 
+            txtBuscar.BorderStyle = BorderStyle.FixedSingle;
             txtBuscar.Font = new Font("Segoe UI", 9F);
             txtBuscar.Location = new Point(76, 11);
             txtBuscar.Name = "txtBuscar";
@@ -212,7 +213,6 @@ namespace NaricesFriasUI.Controles
             // cboEspecie
             // 
             cboEspecie.DropDownStyle = ComboBoxStyle.DropDownList;
-            cboEspecie.FlatStyle = FlatStyle.Flat;
             cboEspecie.Font = new Font("Segoe UI", 9F);
             cboEspecie.Items.AddRange(new object[] { "Perro", "Gato", "Otro" });
             cboEspecie.Location = new Point(258, 29);
@@ -274,7 +274,6 @@ namespace NaricesFriasUI.Controles
             // cboSexo
             // 
             cboSexo.DropDownStyle = ComboBoxStyle.DropDownList;
-            cboSexo.FlatStyle = FlatStyle.Flat;
             cboSexo.Font = new Font("Segoe UI", 9F);
             cboSexo.Items.AddRange(new object[] { "Hembra", "Macho" });
             cboSexo.Location = new Point(258, 87);
@@ -296,7 +295,6 @@ namespace NaricesFriasUI.Controles
             // cboAdoptante
             // 
             cboAdoptante.DropDownStyle = ComboBoxStyle.DropDownList;
-            cboAdoptante.FlatStyle = FlatStyle.Flat;
             cboAdoptante.Font = new Font("Segoe UI", 9F);
             cboAdoptante.Location = new Point(501, 87);
             cboAdoptante.Name = "cboAdoptante";

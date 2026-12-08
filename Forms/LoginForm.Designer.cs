@@ -32,7 +32,7 @@ namespace NaricesFriasUI.Forms
         /// </summary>
         private void InitializeComponent()
         {
-            lblMarca = new Label();
+            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(LoginForm));
             lblLema = new Label();
             panelTarjeta = new Panel();
             btnIngresar = new Button();
@@ -46,30 +46,22 @@ namespace NaricesFriasUI.Forms
             lblUsuario = new Label();
             lblBienvenida = new Label();
             lblAyuda = new Label();
+            pictureBox1 = new PictureBox();
             panelTarjeta.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)pictureBox1).BeginInit();
             SuspendLayout();
-            // 
-            // lblMarca
-            // 
-            lblMarca.Font = new Font("Segoe UI", 22F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            lblMarca.ForeColor = Color.FromArgb(31, 58, 95);
-            lblMarca.Location = new Point(0, 26);
-            lblMarca.Name = "lblMarca";
-            lblMarca.Size = new Size(420, 44);
-            lblMarca.TabIndex = 0;
-            lblMarca.Text = "Narices Frías";
-            lblMarca.TextAlign = ContentAlignment.MiddleCenter;
             // 
             // lblLema
             // 
             lblLema.Font = new Font("Segoe UI", 11F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            lblLema.ForeColor = Color.FromArgb(92, 102, 114);
-            lblLema.Location = new Point(0, 70);
+            lblLema.ForeColor = Color.FromArgb(250, 87, 0);
+            lblLema.Location = new Point(0, 85);
             lblLema.Name = "lblLema";
             lblLema.Size = new Size(420, 24);
             lblLema.TabIndex = 1;
             lblLema.Text = "Sistema de gestión";
             lblLema.TextAlign = ContentAlignment.MiddleCenter;
+            lblLema.Click += lblLema_Click;
             // 
             // panelTarjeta
             // 
@@ -86,19 +78,19 @@ namespace NaricesFriasUI.Forms
             panelTarjeta.Controls.Add(lblBienvenida);
             panelTarjeta.Location = new Point(40, 112);
             panelTarjeta.Name = "panelTarjeta";
-            panelTarjeta.Size = new Size(340, 374);
+            panelTarjeta.Size = new Size(340, 385);
             panelTarjeta.TabIndex = 2;
             // 
             // btnIngresar
             // 
-            btnIngresar.BackColor = Color.FromArgb(232, 106, 23);
+            btnIngresar.BackColor = Color.FromArgb(250, 87, 0);
             btnIngresar.Cursor = Cursors.Hand;
             btnIngresar.FlatAppearance.BorderSize = 0;
             btnIngresar.FlatAppearance.MouseOverBackColor = Color.FromArgb(36, 90, 154);
             btnIngresar.FlatStyle = FlatStyle.Flat;
             btnIngresar.Font = new Font("Segoe UI", 10.5F, FontStyle.Bold, GraphicsUnit.Point, 0);
             btnIngresar.ForeColor = Color.White;
-            btnIngresar.Location = new Point(24, 308);
+            btnIngresar.Location = new Point(24, 330);
             btnIngresar.Name = "btnIngresar";
             btnIngresar.Size = new Size(292, 42);
             btnIngresar.TabIndex = 9;
@@ -112,7 +104,7 @@ namespace NaricesFriasUI.Forms
             lblMensaje.ForeColor = Color.FromArgb(178, 34, 34);
             lblMensaje.Location = new Point(24, 282);
             lblMensaje.Name = "lblMensaje";
-            lblMensaje.Size = new Size(292, 20);
+            lblMensaje.Size = new Size(292, 45);
             lblMensaje.TabIndex = 8;
             // 
             // cboRol
@@ -215,6 +207,16 @@ namespace NaricesFriasUI.Forms
             lblAyuda.Text = "¿Problemas para entrar? Habla con el administrador.";
             lblAyuda.TextAlign = ContentAlignment.MiddleCenter;
             // 
+            // pictureBox1
+            // 
+            pictureBox1.Image = (Image)resources.GetObject("pictureBox1.Image");
+            pictureBox1.Location = new Point(40, 32);
+            pictureBox1.Name = "pictureBox1";
+            pictureBox1.Size = new Size(340, 50);
+            pictureBox1.SizeMode = PictureBoxSizeMode.Zoom;
+            pictureBox1.TabIndex = 4;
+            pictureBox1.TabStop = false;
+            // 
             // LoginForm
             // 
             AcceptButton = btnIngresar;
@@ -222,19 +224,20 @@ namespace NaricesFriasUI.Forms
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = Color.FromArgb(253, 232, 215);
             ClientSize = new Size(420, 540);
+            Controls.Add(pictureBox1);
             Controls.Add(lblAyuda);
             Controls.Add(panelTarjeta);
             Controls.Add(lblLema);
-            Controls.Add(lblMarca);
             FormBorderStyle = FormBorderStyle.FixedDialog;
             MaximizeBox = false;
             MinimizeBox = false;
             Name = "LoginForm";
             StartPosition = FormStartPosition.CenterScreen;
-            Text = "Narices Frías - Iniciar sesión";
+            Text = "Naricitas - Iniciar sesión";
             Load += LoginForm_Load;
             panelTarjeta.ResumeLayout(false);
             panelTarjeta.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)pictureBox1).EndInit();
             ResumeLayout(false);
         }
 
@@ -254,5 +257,6 @@ namespace NaricesFriasUI.Forms
         private Label lblMensaje;
         private Button btnIngresar;
         private Label lblAyuda;
+        private PictureBox pictureBox1;
     }
 }

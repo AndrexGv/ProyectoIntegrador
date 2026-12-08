@@ -34,6 +34,7 @@ namespace NaricesFriasUI.Controles
 
         private void InitializeComponent()
         {
+            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(InicioControl));
             lblSaludo = new Label();
             lblFecha = new Label();
             lblIntro = new Label();
@@ -45,18 +46,24 @@ namespace NaricesFriasUI.Controles
             lblUsuarioValor = new Label();
             lblUsuarioTitulo = new Label();
             panelAdoptantes = new Panel();
+            pictureBox1 = new PictureBox();
             lblTotalAdoptantes = new Label();
             lblTituloAdoptantes = new Label();
             panelMascotas = new Panel();
+            pictureBox2 = new PictureBox();
             lblTotalMascotas = new Label();
             lblTituloMascotas = new Label();
             panelCitas = new Panel();
+            pictureBox3 = new PictureBox();
             lblTotalCitas = new Label();
             lblTituloCitas = new Label();
             grpSesion.SuspendLayout();
             panelAdoptantes.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)pictureBox1).BeginInit();
             panelMascotas.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)pictureBox2).BeginInit();
             panelCitas.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)pictureBox3).BeginInit();
             SuspendLayout();
             // 
             // lblSaludo
@@ -75,7 +82,7 @@ namespace NaricesFriasUI.Controles
             // 
             lblFecha.AutoSize = true;
             lblFecha.Font = new Font("Segoe UI", 10.5F);
-            lblFecha.ForeColor = Color.FromArgb(92, 102, 114);
+            lblFecha.ForeColor = Color.FromArgb(30, 42, 56);
             lblFecha.Location = new Point(3, 46);
             lblFecha.Name = "lblFecha";
             lblFecha.Size = new Size(44, 19);
@@ -95,7 +102,7 @@ namespace NaricesFriasUI.Controles
             // 
             // grpSesion
             // 
-            grpSesion.BackColor = Color.FromArgb(255, 253, 251);
+            grpSesion.BackColor = Color.White;
             grpSesion.Controls.Add(lblIngresoValor);
             grpSesion.Controls.Add(lblIngresoTitulo);
             grpSesion.Controls.Add(lblRolValor);
@@ -110,6 +117,7 @@ namespace NaricesFriasUI.Controles
             grpSesion.TabIndex = 3;
             grpSesion.TabStop = false;
             grpSesion.Text = "Tu sesión";
+            grpSesion.Enter += grpSesion_Enter;
             // 
             // lblIngresoValor
             // 
@@ -176,14 +184,26 @@ namespace NaricesFriasUI.Controles
             // 
             // panelAdoptantes
             // 
-            panelAdoptantes.BackColor = Color.FromArgb(232, 106, 23);
+            panelAdoptantes.BackColor = Color.FromArgb(250, 87, 0);
             panelAdoptantes.BorderStyle = BorderStyle.FixedSingle;
+            panelAdoptantes.Controls.Add(pictureBox1);
             panelAdoptantes.Controls.Add(lblTotalAdoptantes);
             panelAdoptantes.Controls.Add(lblTituloAdoptantes);
             panelAdoptantes.Location = new Point(3, 325);
             panelAdoptantes.Name = "panelAdoptantes";
             panelAdoptantes.Size = new Size(220, 105);
             panelAdoptantes.TabIndex = 4;
+            // 
+            // pictureBox1
+            // 
+            pictureBox1.BackColor = Color.FromArgb(250, 87, 0);
+            pictureBox1.Image = (Image)resources.GetObject("pictureBox1.Image");
+            pictureBox1.Location = new Point(111, 16);
+            pictureBox1.Name = "pictureBox1";
+            pictureBox1.Size = new Size(108, 88);
+            pictureBox1.SizeMode = PictureBoxSizeMode.Zoom;
+            pictureBox1.TabIndex = 2;
+            pictureBox1.TabStop = false;
             // 
             // lblTotalAdoptantes
             // 
@@ -209,14 +229,26 @@ namespace NaricesFriasUI.Controles
             // 
             // panelMascotas
             // 
-            panelMascotas.BackColor = Color.FromArgb(232, 106, 23);
+            panelMascotas.BackColor = Color.FromArgb(250, 87, 0);
             panelMascotas.BorderStyle = BorderStyle.FixedSingle;
+            panelMascotas.Controls.Add(pictureBox2);
             panelMascotas.Controls.Add(lblTotalMascotas);
             panelMascotas.Controls.Add(lblTituloMascotas);
             panelMascotas.Location = new Point(245, 325);
             panelMascotas.Name = "panelMascotas";
             panelMascotas.Size = new Size(220, 105);
             panelMascotas.TabIndex = 5;
+            // 
+            // pictureBox2
+            // 
+            pictureBox2.BackColor = Color.FromArgb(250, 87, 0);
+            pictureBox2.Image = (Image)resources.GetObject("pictureBox2.Image");
+            pictureBox2.Location = new Point(109, 16);
+            pictureBox2.Name = "pictureBox2";
+            pictureBox2.Size = new Size(110, 88);
+            pictureBox2.SizeMode = PictureBoxSizeMode.Zoom;
+            pictureBox2.TabIndex = 3;
+            pictureBox2.TabStop = false;
             // 
             // lblTotalMascotas
             // 
@@ -242,14 +274,27 @@ namespace NaricesFriasUI.Controles
             // 
             // panelCitas
             // 
-            panelCitas.BackColor = Color.FromArgb(232, 106, 23);
+            panelCitas.BackColor = Color.FromArgb(250, 87, 0);
             panelCitas.BorderStyle = BorderStyle.FixedSingle;
+            panelCitas.Controls.Add(pictureBox3);
             panelCitas.Controls.Add(lblTotalCitas);
             panelCitas.Controls.Add(lblTituloCitas);
             panelCitas.Location = new Point(487, 325);
             panelCitas.Name = "panelCitas";
             panelCitas.Size = new Size(220, 105);
             panelCitas.TabIndex = 6;
+            // 
+            // pictureBox3
+            // 
+            pictureBox3.BackColor = Color.FromArgb(250, 87, 0);
+            pictureBox3.Image = (Image)resources.GetObject("pictureBox3.Image");
+            pictureBox3.Location = new Point(110, 16);
+            pictureBox3.Name = "pictureBox3";
+            pictureBox3.Size = new Size(109, 88);
+            pictureBox3.SizeMode = PictureBoxSizeMode.Zoom;
+            pictureBox3.TabIndex = 4;
+            pictureBox3.TabStop = false;
+            pictureBox3.Click += pictureBox3_Click;
             // 
             // lblTotalCitas
             // 
@@ -291,12 +336,19 @@ namespace NaricesFriasUI.Controles
             grpSesion.PerformLayout();
             panelAdoptantes.ResumeLayout(false);
             panelAdoptantes.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)pictureBox1).EndInit();
             panelMascotas.ResumeLayout(false);
             panelMascotas.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)pictureBox2).EndInit();
             panelCitas.ResumeLayout(false);
             panelCitas.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)pictureBox3).EndInit();
             ResumeLayout(false);
             PerformLayout();
         }
+
+        private PictureBox pictureBox1;
+        private PictureBox pictureBox2;
+        private PictureBox pictureBox3;
     }
 }

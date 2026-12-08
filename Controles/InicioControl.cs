@@ -25,5 +25,15 @@ namespace NaricesFriasUI.Controles
             lblTotalMascotas.Text = totalMascotas.ToString();
             lblTotalCitas.Text = totalCitas.ToString();
         }
+
+        private void grpSesion_Enter(object sender, EventArgs e)
+        {
+
+        }
+
+        private void pictureBox3_Click(object sender, EventArgs e)
+        {
+
+        }
     }
 }

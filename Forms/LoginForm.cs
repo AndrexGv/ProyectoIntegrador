@@ -80,5 +80,10 @@ namespace NaricesFriasUI.Forms
             lblMensaje.Text = mensaje;
             campo.Focus();
         }
+
+        private void lblLema_Click(object sender, EventArgs e)
+        {
+
+        }
     }
 }
