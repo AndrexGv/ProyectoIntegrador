@@ -119,6 +119,7 @@ namespace NaricesFriasUI.Forms
             vistaCitas.BotonGuardar.Click += (s, e) => GuardarRegistro();
             vistaCitas.BotonEliminar.Click += (s, e) => EliminarRegistro();
             vistaCitas.Tabla.CellClick += GridRegistros_CellClick;
+            vistaCitas.MascotaClic += (nombre, fila) => MostrarDetalleMascota(fila);
 
             vistaReportes.BotonActualizar.Click += (s, e) => { RecargarDatosDesdeBD(); CargarDatosReporte(); };
             vistaReportes.BotonExportar.Click += (s, e) => ExportarReporte();
@@ -367,6 +368,27 @@ namespace NaricesFriasUI.Forms
             CargarRegistroEnFormulario(registroEditando);
         }
 
+        private void MostrarDetalleMascota(int fila)
+        {
+            if (vistaCitas.Tabla.Rows[fila].DataBoundItem is not Cita cita) return;
+
+            var mascota = mascotas.FirstOrDefault(m =>
+                string.Equals(m.Nombre, cita.Mascota, StringComparison.OrdinalIgnoreCase));
+
+            using var detalle = new FormDetalleCita(
+                cita.Mascota,
+                mascota?.Especie ?? "",
+                mascota?.Raza ?? "",
+                mascota != null ? mascota.Edad.ToString() : "",
+                mascota?.Sexo ?? "",
+                cita.Adoptante,
+                cita.FechaHora.ToString("dd/MM/yyyy HH:mm"),
+                cita.Motivo,
+                cita.Estado,
+                FotosMascotas.ObtenerRuta(cita.Mascota));
+
+            detalle.ShowDialog(this);
+        }
         private void CargarRegistroEnFormulario(object registro)
         {
             if (registro is Adoptante adoptante)

@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using System.Windows.Forms;
 
@@ -5,7 +6,16 @@ namespace NaricesFriasUI.Controles
 {
     public partial class CitasControl : UserControl
     {
-        public CitasControl() { InitializeComponent(); }
+        // Se dispara al hacer clic en una celda de la columna "Mascota"
+        public event Action<string, int>? MascotaClic;
+
+        public CitasControl()
+        {
+            InitializeComponent();
+            dgvCitas.CellClick += DgvCitas_CellClick;
+            dgvCitas.DataBindingComplete += (s, e) => OcultarColumnasExtra();
+            dgvCitas.ColumnAdded += (s, e) => OcultarColumnasExtra();
+        }
 
         public TextBox Buscar => txtBuscar;
         public ComboBox Mascota => cboMascota;
@@ -20,9 +30,37 @@ namespace NaricesFriasUI.Controles
         public Button BotonGuardar => btnGuardar;
         public Button BotonEliminar => btnEliminar;
 
+        // Deja visibles solo Mascota y Adoptante (las demás siguen existiendo, solo ocultas)
+        private void OcultarColumnasExtra()
+        {
+            foreach (DataGridViewColumn col in dgvCitas.Columns)
+            {
+                bool visible = col.HeaderText == "Mascota" || col.HeaderText == "Adoptante";
+                if (col.Visible != visible) col.Visible = visible;
+            }
+        }
+
+        private void DgvCitas_CellClick(object? sender, DataGridViewCellEventArgs e)
+        {
+            if (e.RowIndex < 0 || e.ColumnIndex < 0) return;
+            if (dgvCitas.Columns[e.ColumnIndex].HeaderText != "Mascota") return;
+
+            string nombre = dgvCitas.Rows[e.RowIndex].Cells[e.ColumnIndex].Value?.ToString() ?? "";
+            MascotaClic?.Invoke(nombre, e.RowIndex);
+        }
+
+        // Lee el valor de cualquier columna (visible u oculta) de una fila
+        public string ValorFila(int fila, string encabezado)
+        {
+            foreach (DataGridViewColumn col in dgvCitas.Columns)
+                if (col.HeaderText == encabezado)
+                    return dgvCitas.Rows[fila].Cells[col.Index].Value?.ToString() ?? "";
+            return "";
+        }
+
         public void CargarMascotas(IEnumerable<string> nombres)
         {
-            string seleccionado = cboMascota.SelectedItem?.ToString();
+            string? seleccionado = cboMascota.SelectedItem?.ToString();
             cboMascota.Items.Clear();
             foreach (string nombre in nombres) cboMascota.Items.Add(nombre);
             if (seleccionado != null && cboMascota.Items.Contains(seleccionado))
@@ -33,7 +71,7 @@ namespace NaricesFriasUI.Controles
 
         public void CargarAdoptantes(IEnumerable<string> nombres)
         {
-            string seleccionado = cboAdoptante.SelectedItem?.ToString();
+            string? seleccionado = cboAdoptante.SelectedItem?.ToString();
             cboAdoptante.Items.Clear();
             foreach (string nombre in nombres) cboAdoptante.Items.Add(nombre);
             if (seleccionado != null && cboAdoptante.Items.Contains(seleccionado))

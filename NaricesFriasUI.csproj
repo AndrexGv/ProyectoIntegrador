@@ -51,4 +51,9 @@
       <LastGenOutput>Resources.Designer.cs</LastGenOutput>
     </EmbeddedResource>
   </ItemGroup>
+
+
+  <ItemGroup>
+    <Folder Include="Fotos\" />
+  </ItemGroup>
 </Project>
