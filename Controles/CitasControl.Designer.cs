@@ -38,7 +38,7 @@ namespace NaricesFriasUI.Controles
 
         private void InitializeComponent()
         {
-            DataGridViewCellStyle dataGridViewCellStyle1 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle3 = new DataGridViewCellStyle();
             lblTitulo = new Label();
             lblDescripcion = new Label();
             panelBusqueda = new Panel();
@@ -125,7 +125,7 @@ namespace NaricesFriasUI.Controles
             // 
             // btnBuscar
             // 
-            btnBuscar.BackColor = Color.FromArgb(232, 106, 23);
+            btnBuscar.BackColor = Color.FromArgb(250, 87, 0);
             btnBuscar.FlatAppearance.BorderSize = 0;
             btnBuscar.FlatStyle = FlatStyle.Flat;
             btnBuscar.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
@@ -291,7 +291,7 @@ namespace NaricesFriasUI.Controles
             // 
             // btnGuardar
             // 
-            btnGuardar.BackColor = Color.FromArgb(232, 106, 23);
+            btnGuardar.BackColor = Color.FromArgb(250, 87, 0);
             btnGuardar.FlatAppearance.BorderSize = 0;
             btnGuardar.FlatStyle = FlatStyle.Flat;
             btnGuardar.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
@@ -336,10 +336,10 @@ namespace NaricesFriasUI.Controles
             dgvCitas.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
             dgvCitas.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
             dgvCitas.BackgroundColor = Color.White;
-            dataGridViewCellStyle1.BackColor = Color.FromArgb(31, 58, 95);
-            dataGridViewCellStyle1.Font = new Font("Segoe UI", 8.5F, FontStyle.Bold);
-            dataGridViewCellStyle1.ForeColor = Color.White;
-            dgvCitas.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle1;
+            dataGridViewCellStyle3.BackColor = Color.FromArgb(31, 58, 95);
+            dataGridViewCellStyle3.Font = new Font("Segoe UI", 8.5F, FontStyle.Bold);
+            dataGridViewCellStyle3.ForeColor = Color.White;
+            dgvCitas.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle3;
             dgvCitas.ColumnHeadersHeight = 32;
             dgvCitas.EnableHeadersVisualStyles = false;
             dgvCitas.GridColor = Color.FromArgb(222, 227, 233);

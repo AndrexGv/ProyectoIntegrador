@@ -76,7 +76,7 @@ namespace NaricesFriasUI.Controles
             // 
             // panelAdoptantes
             // 
-            panelAdoptantes.BackColor = Color.FromArgb(232, 106, 23);
+            panelAdoptantes.BackColor = Color.FromArgb(250, 87, 0);
             panelAdoptantes.BorderStyle = BorderStyle.FixedSingle;
             panelAdoptantes.Controls.Add(lblTotalAdoptantes);
             panelAdoptantes.Controls.Add(lblTituloAdoptantes);
@@ -109,7 +109,7 @@ namespace NaricesFriasUI.Controles
             // 
             // panelMascotas
             // 
-            panelMascotas.BackColor = Color.FromArgb(232, 106, 23);
+            panelMascotas.BackColor = Color.FromArgb(250, 87, 0);
             panelMascotas.BorderStyle = BorderStyle.FixedSingle;
             panelMascotas.Controls.Add(lblTotalMascotas);
             panelMascotas.Controls.Add(lblTituloMascotas);
@@ -142,7 +142,7 @@ namespace NaricesFriasUI.Controles
             // 
             // panelCitas
             // 
-            panelCitas.BackColor = Color.FromArgb(232, 106, 23);
+            panelCitas.BackColor = Color.FromArgb(250, 87, 0);
             panelCitas.BorderStyle = BorderStyle.FixedSingle;
             panelCitas.Controls.Add(lblTotalCitas);
             panelCitas.Controls.Add(lblTituloCitas);
@@ -211,7 +211,7 @@ namespace NaricesFriasUI.Controles
             // 
             // btnActualizar
             // 
-            btnActualizar.BackColor = Color.FromArgb(232, 106, 23);
+            btnActualizar.BackColor = Color.FromArgb(250, 87, 0);
             btnActualizar.FlatAppearance.BorderSize = 0;
             btnActualizar.FlatStyle = FlatStyle.Flat;
             btnActualizar.Font = new Font("Segoe UI", 9F, FontStyle.Bold);

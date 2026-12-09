@@ -130,7 +130,7 @@ namespace NaricesFriasUI.Controles
             // 
             // btnBuscar
             // 
-            btnBuscar.BackColor = Color.FromArgb(232, 106, 23);
+            btnBuscar.BackColor = Color.FromArgb(250, 87, 0);
             btnBuscar.FlatAppearance.BorderSize = 0;
             btnBuscar.FlatStyle = FlatStyle.Flat;
             btnBuscar.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
@@ -317,7 +317,7 @@ namespace NaricesFriasUI.Controles
             // 
             // btnGuardar
             // 
-            btnGuardar.BackColor = Color.FromArgb(232, 106, 23);
+            btnGuardar.BackColor = Color.FromArgb(250, 87, 0);
             btnGuardar.FlatAppearance.BorderSize = 0;
             btnGuardar.FlatStyle = FlatStyle.Flat;
             btnGuardar.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
