@@ -30,7 +30,7 @@ puedan utilizarla sin conocimientos técnicos avanzados.
 protegerse.
 <br> 4. Disponibilidad: el sistema deberá permitir consultar la información cuando sea
 necesario, de acuerdo con las condiciones de funcionamiento y conexión.
-<br> 5. Compatibilidad: deberá poder utilizarse desde computadoras y celulares.
+<br> 5. Compatibilidad: Al ser una aplicación de escritorio solo podrá ser utilizado en computadora.
 <br> 6. Integridad de datos: deberá evitar registros incompletos y mantener organizada la
 información.
 <br> 7. Respaldo: deberá contemplar copias de seguridad para reducir el riesgo de pérdida de
