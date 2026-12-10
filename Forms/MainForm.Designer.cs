@@ -30,6 +30,7 @@ namespace NaricesFriasUI.Forms
             pictureBox1 = new PictureBox();
             lblSesion = new Label();
             panelMenu = new Panel();
+            button1 = new Button();
             btnSalir = new Button();
             btnReportes = new Button();
             btnCitas = new Button();
@@ -79,6 +80,7 @@ namespace NaricesFriasUI.Forms
             // panelMenu
             // 
             panelMenu.BackColor = Color.FromArgb(250, 87, 0);
+            panelMenu.Controls.Add(button1);
             panelMenu.Controls.Add(btnSalir);
             panelMenu.Controls.Add(btnReportes);
             panelMenu.Controls.Add(btnCitas);
@@ -90,6 +92,25 @@ namespace NaricesFriasUI.Forms
             panelMenu.Name = "panelMenu";
             panelMenu.Size = new Size(200, 556);
             panelMenu.TabIndex = 1;
+            // 
+            // button1
+            // 
+            button1.BackColor = Color.FromArgb(250, 87, 0);
+            button1.Cursor = Cursors.Hand;
+            button1.Dock = DockStyle.Top;
+            button1.FlatAppearance.BorderSize = 0;
+            button1.FlatAppearance.MouseOverBackColor = Color.FromArgb(45, 78, 126);
+            button1.FlatStyle = FlatStyle.Flat;
+            button1.Font = new Font("Segoe UI", 11F);
+            button1.ForeColor = Color.White;
+            button1.Location = new Point(0, 240);
+            button1.Name = "button1";
+            button1.Padding = new Padding(20, 0, 0, 0);
+            button1.Size = new Size(200, 48);
+            button1.TabIndex = 6;
+            button1.Text = "Insumos";
+            button1.TextAlign = ContentAlignment.MiddleLeft;
+            button1.UseVisualStyleBackColor = false;
             // 
             // btnSalir
             // 
@@ -241,5 +262,6 @@ namespace NaricesFriasUI.Forms
         }
 
         private PictureBox pictureBox1;
+        private Button button1;
     }
 }

@@ -30,6 +30,7 @@ namespace NaricesFriasUI.Forms
         private readonly MascotasControl vistaMascotas;
         private readonly CitasControl vistaCitas;
         private readonly ReportesControl vistaReportes;
+        private readonly InsumosControl vistaInsumos;
         private readonly Panel panelHost;
 
         private Dictionary<string, Control> campos = new Dictionary<string, Control>();
@@ -62,12 +63,14 @@ namespace NaricesFriasUI.Forms
             vistaMascotas = new MascotasControl();
             vistaCitas = new CitasControl();
             vistaReportes = new ReportesControl();
+            vistaInsumos = new InsumosControl();
 
             RecargarDatosDesdeBD();
             ConfigurarEventosDePantallas();
             ActualizarOpcionesRelacionadas();
             vistaInicio.ConfigurarSesion(usuario, rol, DateTime.Now.ToString("HH:mm"), ObtenerSaludo(), ObtenerFechaEnTexto());
             ActualizarResumenInicio();
+            vistaInsumos.RefrescarDesdeOtrasVentanas();
         }
 
         private void RecargarDatosDesdeBD()
@@ -99,6 +102,9 @@ namespace NaricesFriasUI.Forms
 
         private void ConfigurarEventosDePantallas()
         {
+            button1.Click -= BotonMenu_Click;
+            button1.Click += BotonMenu_Click;
+
             vistaAdoptantes.BotonBuscar.Click += (s, e) => FiltrarRegistros();
             vistaAdoptantes.BotonVerTodos.Click += (s, e) => { txtBuscar.Clear(); CargarRegistrosEnTabla(); };
             vistaAdoptantes.BotonLimpiar.Click += (s, e) => LimpiarFormulario();
@@ -159,6 +165,14 @@ namespace NaricesFriasUI.Forms
                 return;
             }
 
+            if (boton == button1)
+            {
+                seccionActual = "Insumos";
+                MostrarVista(vistaInsumos);
+                vistaInsumos.RefrescarDesdeOtrasVentanas();
+                return;
+            }
+
             seccionActual = boton.Text.Trim();
             switch (seccionActual)
             {
@@ -180,6 +194,10 @@ namespace NaricesFriasUI.Forms
                 case "Reportes":
                     MostrarVista(vistaReportes);
                     CargarDatosReporte();
+                    break;
+                case "Insumos":
+                    MostrarVista(vistaInsumos);
+                    vistaInsumos.RefrescarDesdeOtrasVentanas();
                     break;
             }
         }
@@ -389,6 +407,7 @@ namespace NaricesFriasUI.Forms
 
             detalle.ShowDialog(this);
         }
+
         private void CargarRegistroEnFormulario(object registro)
         {
             if (registro is Adoptante adoptante)
@@ -536,6 +555,7 @@ namespace NaricesFriasUI.Forms
                 LimpiarFormulario();
                 ActualizarResumenInicio();
                 ActualizarResumenReportes();
+                vistaInsumos.RefrescarDesdeOtrasVentanas();
                 MessageBox.Show("Registro guardado en MySQL correctamente.", "Narices Frías", MessageBoxButtons.OK, MessageBoxIcon.Information);
             }
             catch (Exception ex)
@@ -571,6 +591,7 @@ namespace NaricesFriasUI.Forms
                 LimpiarFormulario();
                 ActualizarResumenInicio();
                 ActualizarResumenReportes();
+                vistaInsumos.RefrescarDesdeOtrasVentanas();
             }
             catch (Exception)
             {
