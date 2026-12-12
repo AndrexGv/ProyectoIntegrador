@@ -59,5 +59,65 @@ namespace NaricesFriasUI.Properties {
                 resourceCulture = value;
             }
         }
+        
+        /// <summary>
+        ///   Busca un recurso adaptado de tipo System.Drawing.Bitmap.
+        /// </summary>
+        internal static System.Drawing.Bitmap _5fb968d1_ee0e_4be9_b8ba_a51037b10230 {
+            get {
+                object obj = ResourceManager.GetObject("5fb968d1-ee0e-4be9-b8ba-a51037b10230", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Busca un recurso adaptado de tipo System.Drawing.Bitmap.
+        /// </summary>
+        internal static System.Drawing.Bitmap Gemini_Generated_Image_8tq8du8tq8du8tq8 {
+            get {
+                object obj = ResourceManager.GetObject("Gemini_Generated_Image_8tq8du8tq8du8tq8", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Busca un recurso adaptado de tipo System.Drawing.Bitmap.
+        /// </summary>
+        internal static System.Drawing.Bitmap Gemini_Generated_Image_h4hwzgh4hwzgh4hw {
+            get {
+                object obj = ResourceManager.GetObject("Gemini_Generated_Image_h4hwzgh4hwzgh4hw", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Busca un recurso adaptado de tipo System.Drawing.Bitmap.
+        /// </summary>
+        internal static System.Drawing.Bitmap Gemini_Generated_Image_h4hwzgh4hwzgh4hw__1_ {
+            get {
+                object obj = ResourceManager.GetObject("Gemini_Generated_Image_h4hwzgh4hwzgh4hw (1)", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Busca un recurso adaptado de tipo System.Drawing.Bitmap.
+        /// </summary>
+        internal static System.Drawing.Bitmap Gemini_Generated_Image_h4hwzgh4hwzgh4hw__2_ {
+            get {
+                object obj = ResourceManager.GetObject("Gemini_Generated_Image_h4hwzgh4hwzgh4hw (2)", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Busca un recurso adaptado de tipo System.Drawing.Bitmap.
+        /// </summary>
+        internal static System.Drawing.Bitmap perri {
+            get {
+                object obj = ResourceManager.GetObject("perri", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
     }
 }

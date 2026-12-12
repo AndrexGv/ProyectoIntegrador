@@ -30,6 +30,7 @@ namespace NaricesFriasUI.Forms
             pictureBox1 = new PictureBox();
             lblSesion = new Label();
             panelMenu = new Panel();
+            btnControlMedico = new Button();
             button1 = new Button();
             btnSalir = new Button();
             btnReportes = new Button();
@@ -80,6 +81,7 @@ namespace NaricesFriasUI.Forms
             // panelMenu
             // 
             panelMenu.BackColor = Color.FromArgb(250, 87, 0);
+            panelMenu.Controls.Add(btnControlMedico);
             panelMenu.Controls.Add(button1);
             panelMenu.Controls.Add(btnSalir);
             panelMenu.Controls.Add(btnReportes);
@@ -92,6 +94,25 @@ namespace NaricesFriasUI.Forms
             panelMenu.Name = "panelMenu";
             panelMenu.Size = new Size(200, 556);
             panelMenu.TabIndex = 1;
+            // 
+            // btnControlMedico
+            // 
+            btnControlMedico.BackColor = Color.FromArgb(250, 87, 0);
+            btnControlMedico.Cursor = Cursors.Hand;
+            btnControlMedico.Dock = DockStyle.Top;
+            btnControlMedico.FlatAppearance.BorderSize = 0;
+            btnControlMedico.FlatAppearance.MouseOverBackColor = Color.FromArgb(45, 78, 126);
+            btnControlMedico.FlatStyle = FlatStyle.Flat;
+            btnControlMedico.Font = new Font("Segoe UI", 11F);
+            btnControlMedico.ForeColor = Color.White;
+            btnControlMedico.Location = new Point(0, 288);
+            btnControlMedico.Name = "btnControlMedico";
+            btnControlMedico.Padding = new Padding(20, 0, 0, 0);
+            btnControlMedico.Size = new Size(200, 48);
+            btnControlMedico.TabIndex = 7;
+            btnControlMedico.Text = "Control Médico";
+            btnControlMedico.TextAlign = ContentAlignment.MiddleLeft;
+            btnControlMedico.UseVisualStyleBackColor = false;
             // 
             // button1
             // 
@@ -263,5 +284,6 @@ namespace NaricesFriasUI.Forms
 
         private PictureBox pictureBox1;
         private Button button1;
+        private Button btnControlMedico;
     }
 }

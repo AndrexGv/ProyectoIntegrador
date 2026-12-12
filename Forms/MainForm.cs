@@ -1,10 +1,10 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Drawing;
 using System.Globalization;
 using System.IO;
 using System.Linq;
 using System.Text;
-using System.Drawing;
 using System.Windows.Forms;
 using NaricesFriasUI.Controles;
 using NaricesFriasUI.Controles.Datos;
@@ -13,6 +13,8 @@ namespace NaricesFriasUI.Forms
 {
     public partial class MainForm : Form
     {
+        public static string RolActual { get; set; } = "Administrador";
+
         private readonly string usuario;
         private readonly string rol;
 
@@ -48,6 +50,10 @@ namespace NaricesFriasUI.Forms
             InitializeComponent();
             this.usuario = usuario;
             this.rol = rol;
+            if (!string.IsNullOrWhiteSpace(rol))
+            {
+                RolActual = rol;
+            }
 
             panelContenido.Controls.Clear();
             panelHost = new Panel
@@ -105,12 +111,36 @@ namespace NaricesFriasUI.Forms
             button1.Click -= BotonMenu_Click;
             button1.Click += BotonMenu_Click;
 
+            foreach (Control control in panelMenu.Controls)
+            {
+                if (control is Button boton && boton != btnSalir)
+                {
+                    boton.Click -= BotonMenu_Click;
+                    boton.Click += BotonMenu_Click;
+                }
+            }
+
             vistaAdoptantes.BotonBuscar.Click += (s, e) => FiltrarRegistros();
             vistaAdoptantes.BotonVerTodos.Click += (s, e) => { txtBuscar.Clear(); CargarRegistrosEnTabla(); };
             vistaAdoptantes.BotonLimpiar.Click += (s, e) => LimpiarFormulario();
             vistaAdoptantes.BotonGuardar.Click += (s, e) => GuardarRegistro();
             vistaAdoptantes.BotonEliminar.Click += (s, e) => EliminarRegistro();
             vistaAdoptantes.Tabla.CellClick += GridRegistros_CellClick;
+            vistaAdoptantes.EditarFilaSolicitado += fila =>
+            {
+                if (fila.DataBoundItem != null)
+                {
+                    registroEditando = fila.DataBoundItem;
+                    CargarRegistroEnFormulario(registroEditando);
+                }
+            };
+            vistaAdoptantes.EliminarFilaSolicitado += fila =>
+            {
+                if (fila.DataBoundItem != null)
+                {
+                    EliminarRegistroObjeto(fila.DataBoundItem);
+                }
+            };
 
             vistaMascotas.BotonBuscar.Click += (s, e) => FiltrarRegistros();
             vistaMascotas.BotonVerTodos.Click += (s, e) => { txtBuscar.Clear(); CargarRegistrosEnTabla(); };
@@ -118,6 +148,21 @@ namespace NaricesFriasUI.Forms
             vistaMascotas.BotonGuardar.Click += (s, e) => GuardarRegistro();
             vistaMascotas.BotonEliminar.Click += (s, e) => EliminarRegistro();
             vistaMascotas.Tabla.CellClick += GridRegistros_CellClick;
+            vistaMascotas.EditarFilaSolicitado += fila =>
+            {
+                if (fila.DataBoundItem != null)
+                {
+                    registroEditando = fila.DataBoundItem;
+                    CargarRegistroEnFormulario(registroEditando);
+                }
+            };
+            vistaMascotas.EliminarFilaSolicitado += fila =>
+            {
+                if (fila.DataBoundItem != null)
+                {
+                    EliminarRegistroObjeto(fila.DataBoundItem);
+                }
+            };
 
             vistaCitas.BotonBuscar.Click += (s, e) => FiltrarRegistros();
             vistaCitas.BotonVerTodos.Click += (s, e) => { txtBuscar.Clear(); CargarRegistrosEnTabla(); };
@@ -153,6 +198,32 @@ namespace NaricesFriasUI.Forms
             }
         }
 
+        private void AbrirControlMedico()
+        {
+            try
+            {
+                using (Controlmedico ventanaMedico = new Controlmedico())
+                {
+                    ventanaMedico.ShowDialog(this);
+                }
+
+                RecargarDatosDesdeBD();
+                ActualizarOpcionesRelacionadas();
+                ActualizarResumenInicio();
+                ActualizarResumenReportes();
+                vistaInsumos.RefrescarDesdeOtrasVentanas();
+
+                if (seccionActual == "Adoptantes" || seccionActual == "Mascotas" || seccionActual == "Citas")
+                {
+                    CargarRegistrosEnTabla();
+                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Error al abrir Control Médico: " + ex.Message, "Narices Frías", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+        }
+
         private void MostrarSeccion(Button boton)
         {
             MarcarActivo(boton);
@@ -173,7 +244,15 @@ namespace NaricesFriasUI.Forms
                 return;
             }
 
-            seccionActual = boton.Text.Trim();
+            string textoBoton = boton.Text.Trim();
+            if (string.Equals(textoBoton, "Control Médico", StringComparison.OrdinalIgnoreCase) ||
+                string.Equals(textoBoton, "Control Medico", StringComparison.OrdinalIgnoreCase))
+            {
+                AbrirControlMedico();
+                return;
+            }
+
+            seccionActual = textoBoton;
             switch (seccionActual)
             {
                 case "Adoptantes":
@@ -273,6 +352,11 @@ namespace NaricesFriasUI.Forms
                 ["Motivo"] = vistaCitas.Motivo,
                 ["Estado"] = vistaCitas.Estado
             };
+            if (vistaCitas.FechaHora is DateTimePicker dtp)
+            {
+                dtp.ShowUpDown = false;
+                dtp.Format = DateTimePickerFormat.Short;
+            }
             txtBuscar = vistaCitas.Buscar;
             gridRegistros = vistaCitas.Tabla;
             registroEditando = null;
@@ -334,6 +418,15 @@ namespace NaricesFriasUI.Forms
 
             if (gridRegistros.Columns.Contains("FechaHora"))
                 gridRegistros.Columns["FechaHora"].DefaultCellStyle.Format = "dd/MM/yyyy";
+
+            if (seccionActual == "Adoptantes")
+            {
+                vistaAdoptantes.ConfigurarAccionesAdmin(vistaAdoptantes.Tabla);
+            }
+            else if (seccionActual == "Mascotas")
+            {
+                vistaMascotas.ConfigurarAccionesAdmin(vistaMascotas.Tabla);
+            }
         }
 
         private void CambiarTituloColumna(string nombre, string titulo)
@@ -356,7 +449,7 @@ namespace NaricesFriasUI.Forms
             if (seccionActual == "Adoptantes")
             {
                 gridRegistros.DataSource = adoptantes.Where(a =>
-                    (a.Nombre + " " + a.Documento + " " + a.Telefono + " " + a.Correo)
+                    (a.Nombre + " " + a.Documento + " " + a.Telefono + " " + a.Direccion + " " + a.Correo)
                     .ToLowerInvariant().Contains(texto)).ToList();
             }
             else if (seccionActual == "Mascotas")
@@ -379,7 +472,12 @@ namespace NaricesFriasUI.Forms
 
         private void GridRegistros_CellClick(object sender, DataGridViewCellEventArgs e)
         {
-            if (e.RowIndex < 0 || sender is not DataGridView tabla || tabla.Rows[e.RowIndex].DataBoundItem == null)
+            DataGridView tabla = sender as DataGridView;
+            if (e.RowIndex < 0 || e.ColumnIndex < 0 || tabla == null || tabla.Rows[e.RowIndex].DataBoundItem == null)
+                return;
+
+            string nombreCol = tabla.Columns[e.ColumnIndex].Name;
+            if (nombreCol == "ColAdminEditar" || nombreCol == "ColAdminEliminar")
                 return;
 
             registroEditando = tabla.Rows[e.RowIndex].DataBoundItem;
@@ -388,12 +486,13 @@ namespace NaricesFriasUI.Forms
 
         private void MostrarDetalleMascota(int fila)
         {
-            if (vistaCitas.Tabla.Rows[fila].DataBoundItem is not Cita cita) return;
+            Cita cita = vistaCitas.Tabla.Rows[fila].DataBoundItem as Cita;
+            if (cita == null) return;
 
             var mascota = mascotas.FirstOrDefault(m =>
                 string.Equals(m.Nombre, cita.Mascota, StringComparison.OrdinalIgnoreCase));
 
-            using var detalle = new FormDetalleCita(
+            using (var detalle = new FormDetalleCita(
                 cita.Mascota,
                 mascota?.Especie ?? "",
                 mascota?.Raza ?? "",
@@ -403,9 +502,10 @@ namespace NaricesFriasUI.Forms
                 cita.FechaHora.ToString("dd/MM/yyyy HH:mm"),
                 cita.Motivo,
                 cita.Estado,
-                FotosMascotas.ObtenerRuta(cita.Mascota));
-
-            detalle.ShowDialog(this);
+                FotosMascotas.ObtenerRuta(cita.Mascota)))
+            {
+                detalle.ShowDialog(this);
+            }
         }
 
         private void CargarRegistroEnFormulario(object registro)
@@ -425,7 +525,7 @@ namespace NaricesFriasUI.Forms
                 EstablecerTexto("Raza", mascota.Raza);
                 EstablecerTexto("Edad", mascota.Edad.ToString());
                 EstablecerTexto("Sexo", mascota.Sexo);
-                EstablecerTexto("Adoptante", mascota.Adoptante);
+                EstablecerTexto("Adoptante", string.IsNullOrWhiteSpace(mascota.Adoptante) ? "Sin adoptante" : mascota.Adoptante);
             }
             else if (registro is Cita cita)
             {
@@ -572,6 +672,13 @@ namespace NaricesFriasUI.Forms
                 return;
             }
 
+            EliminarRegistroObjeto(registroEditando);
+        }
+
+        private void EliminarRegistroObjeto(object objetivo)
+        {
+            if (objetivo == null) return;
+
             DialogResult respuesta = MessageBox.Show(
                 "¿Estás seguro de eliminar el registro seleccionado de la base de datos?",
                 "Confirmar eliminación",
@@ -581,9 +688,9 @@ namespace NaricesFriasUI.Forms
 
             try
             {
-                if (registroEditando is Adoptante adoptante) datos.EliminarAdoptante(adoptante.Id);
-                else if (registroEditando is Mascota mascota) datos.EliminarMascota(mascota.Id);
-                else if (registroEditando is Cita cita) datos.EliminarCita(cita.Id);
+                if (objetivo is Adoptante adoptante) datos.EliminarAdoptante(adoptante.Id);
+                else if (objetivo is Mascota mascota) datos.EliminarMascota(mascota.Id);
+                else if (objetivo is Cita cita) datos.EliminarCita(cita.Id);
 
                 RecargarDatosDesdeBD();
                 ActualizarOpcionesRelacionadas();
@@ -666,34 +773,35 @@ namespace NaricesFriasUI.Forms
         private void ExportarReporte()
         {
             DataGridView grid = vistaReportes.Tabla;
-            using SaveFileDialog dialogo = new SaveFileDialog
+            using (SaveFileDialog dialogo = new SaveFileDialog
             {
                 Title = "Guardar reporte",
                 Filter = "Archivo CSV (*.csv)|*.csv",
                 FileName = "reporte_narices_frias.csv"
-            };
-
-            if (dialogo.ShowDialog() != DialogResult.OK) return;
-
-            StringBuilder contenido = new StringBuilder();
-            contenido.AppendLine("Indicador;Cantidad;Detalle");
-            foreach (DataGridViewRow fila in grid.Rows)
+            })
             {
-                if (fila.IsNewRow) continue;
-                contenido.AppendLine(
-                    EscaparCsv(Convert.ToString(fila.Cells["Indicador"].Value)) + ";" +
-                    EscaparCsv(Convert.ToString(fila.Cells["Valor"].Value)) + ";" +
-                    EscaparCsv(Convert.ToString(fila.Cells["Detalle"].Value)));
-            }
+                if (dialogo.ShowDialog() != DialogResult.OK) return;
 
-            try
-            {
-                File.WriteAllText(dialogo.FileName, contenido.ToString(), Encoding.UTF8);
-                MessageBox.Show("El reporte se guardó correctamente.", "Narices Frías", MessageBoxButtons.OK, MessageBoxIcon.Information);
-            }
-            catch (Exception ex)
-            {
-                MessageBox.Show("No se pudo guardar el reporte: " + ex.Message, "Narices Frías", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                StringBuilder contenido = new StringBuilder();
+                contenido.AppendLine("Indicador;Cantidad;Detalle");
+                foreach (DataGridViewRow fila in grid.Rows)
+                {
+                    if (fila.IsNewRow) continue;
+                    contenido.AppendLine(
+                        EscaparCsv(Convert.ToString(fila.Cells["Indicador"].Value)) + ";" +
+                        EscaparCsv(Convert.ToString(fila.Cells["Valor"].Value)) + ";" +
+                        EscaparCsv(Convert.ToString(fila.Cells["Detalle"].Value)));
+                }
+
+                try
+                {
+                    File.WriteAllText(dialogo.FileName, contenido.ToString(), Encoding.UTF8);
+                    MessageBox.Show("El reporte se guardó correctamente.", "Narices Frías", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                }
+                catch (Exception ex)
+                {
+                    MessageBox.Show("No se pudo guardar el reporte: " + ex.Message, "Narices Frías", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                }
             }
         }
 
