@@ -73,6 +73,26 @@ namespace NaricesFriasUI.Properties {
         /// <summary>
         ///   Busca un recurso adaptado de tipo System.Drawing.Bitmap.
         /// </summary>
+        internal static System.Drawing.Bitmap Gemini_Generated_Image_2ebpcq2ebpcq2ebp {
+            get {
+                object obj = ResourceManager.GetObject("Gemini_Generated_Image_2ebpcq2ebpcq2ebp", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Busca un recurso adaptado de tipo System.Drawing.Bitmap.
+        /// </summary>
+        internal static System.Drawing.Bitmap Gemini_Generated_Image_4yqpzi4yqpzi4yqp {
+            get {
+                object obj = ResourceManager.GetObject("Gemini_Generated_Image_4yqpzi4yqpzi4yqp", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Busca un recurso adaptado de tipo System.Drawing.Bitmap.
+        /// </summary>
         internal static System.Drawing.Bitmap Gemini_Generated_Image_8tq8du8tq8du8tq8 {
             get {
                 object obj = ResourceManager.GetObject("Gemini_Generated_Image_8tq8du8tq8du8tq8", resourceCulture);
@@ -106,6 +126,16 @@ namespace NaricesFriasUI.Properties {
         internal static System.Drawing.Bitmap Gemini_Generated_Image_h4hwzgh4hwzgh4hw__2_ {
             get {
                 object obj = ResourceManager.GetObject("Gemini_Generated_Image_h4hwzgh4hwzgh4hw (2)", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Busca un recurso adaptado de tipo System.Drawing.Bitmap.
+        /// </summary>
+        internal static System.Drawing.Bitmap Gemini_Generated_Image_ozddemozddemozdd {
+            get {
+                object obj = ResourceManager.GetObject("Gemini_Generated_Image_ozddemozddemozdd", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
             }
         }
