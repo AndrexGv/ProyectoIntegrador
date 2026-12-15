@@ -12,6 +12,11 @@ namespace NaricesFriasUI.Controles
         public CitasControl()
         {
             InitializeComponent();
+
+            // Mensajes de ayuda dentro de los campos
+            txtBuscar.PlaceholderText = "Ingrese el nombre de la mascota o del adoptante...";
+            txtMotivo.PlaceholderText = "Ej.: vacuna, control médico";
+
             dgvCitas.CellClick += DgvCitas_CellClick;
             dgvCitas.DataBindingComplete += (s, e) => OcultarColumnasExtra();
             dgvCitas.ColumnAdded += (s, e) => OcultarColumnasExtra();
