@@ -150,10 +150,11 @@ namespace NaricesFriasUI.Forms
             vistaMascotas.Tabla.CellClick += GridRegistros_CellClick;
             vistaMascotas.EditarFilaSolicitado += fila =>
             {
-                if (fila.DataBoundItem != null)
+                if (fila.DataBoundItem is Mascota mascotaEditar)
                 {
-                    registroEditando = fila.DataBoundItem;
+                    registroEditando = mascotaEditar;
                     CargarRegistroEnFormulario(registroEditando);
+                    vistaMascotas.EntrarModoEdicion(mascotaEditar.Nombre);
                 }
             };
             vistaMascotas.EliminarFilaSolicitado += fila =>
@@ -340,6 +341,7 @@ namespace NaricesFriasUI.Forms
             txtBuscar = vistaMascotas.Buscar;
             gridRegistros = vistaMascotas.Tabla;
             registroEditando = null;
+            vistaMascotas.SalirModoEdicion();
         }
 
         private void PrepararVistaCitas()
@@ -543,8 +545,17 @@ namespace NaricesFriasUI.Forms
 
             if (campos[clave] is ComboBox combo)
             {
-                int indice = combo.Items.IndexOf(valor);
+                int indice = -1;
+                for (int i = 0; i < combo.Items.Count; i++)
+                {
+                    if (string.Equals(combo.Items[i]?.ToString(), valor, StringComparison.OrdinalIgnoreCase))
+                    {
+                        indice = i;
+                        break;
+                    }
+                }
                 if (indice >= 0) combo.SelectedIndex = indice;
+                else if (clave == "Sexo") combo.SelectedIndex = -1;
             }
             else if (campos[clave] is NumericUpDown numero && decimal.TryParse(valor, out decimal valorNumero))
             {
@@ -602,10 +613,32 @@ namespace NaricesFriasUI.Forms
                 else if (seccionActual == "Mascotas")
                 {
                     string nombre = LeerTexto("Nombre");
+                    string especieTxt = LeerTexto("Especie");
+                    string razaTxt = LeerTexto("Raza");
                     int edad;
                     if (nombre == "")
                     {
-                        MostrarError("Escribe el nombre de la mascota.");
+                        MostrarError("Escribe el nombre de la mascota (campo obligatorio).");
+                        return;
+                    }
+                    if (!MascotasControl.EsSoloLetras(nombre))
+                    {
+                        MostrarError("El nombre de la mascota solo puede contener letras.");
+                        return;
+                    }
+                    if (especieTxt == "")
+                    {
+                        MostrarError("Selecciona la especie de la mascota (campo obligatorio).");
+                        return;
+                    }
+                    if (razaTxt == "")
+                    {
+                        MostrarError("Escribe la raza de la mascota (campo obligatorio).");
+                        return;
+                    }
+                    if (!MascotasControl.EsSoloLetras(razaTxt))
+                    {
+                        MostrarError("La raza solo puede contener letras.");
                         return;
                     }
                     if (!int.TryParse(LeerTexto("Edad"), out edad) || edad < 0)
@@ -729,6 +762,7 @@ namespace NaricesFriasUI.Forms
                 }
             }
             if (gridRegistros != null) gridRegistros.ClearSelection();
+            if (seccionActual == "Mascotas") vistaMascotas.SalirModoEdicion();
         }
 
         private void MostrarError(string mensaje)

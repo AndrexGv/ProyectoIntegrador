@@ -1,9 +1,11 @@
+
 using System;
 using System.Collections.Generic;
 using System.Drawing;
+using System.Text.RegularExpressions;
 using System.Windows.Forms;
 using NaricesFriasUI.Forms;
-
+ 
 namespace NaricesFriasUI.Controles
 {
     public partial class MascotasControl : UserControl
@@ -14,9 +16,141 @@ namespace NaricesFriasUI.Controles
         public event Action<DataGridViewRow> EditarFilaSolicitado;
         public event Action<DataGridViewRow> EliminarFilaSolicitado;
 
+        private Label _lblErrorNombre;
+        private Label _lblErrorRaza;
+        private Label _lblModoEdicion;
+
         public MascotasControl()
         {
             InitializeComponent();
+            ConfigurarMejoras();
+        }
+
+        // ---------- Validación y mejoras visuales ----------
+
+        /// <summary>True si el texto tiene solo letras (con tildes y ñ) y espacios.</summary>
+        public static bool EsSoloLetras(string texto)
+        {
+            return !string.IsNullOrWhiteSpace(texto) && Regex.IsMatch(texto.Trim(), @"^[\p{L} ]+$");
+        }
+
+        private void ConfigurarMejoras()
+        {
+            // 1) Mensaje de ayuda dentro del campo Buscar
+            txtBuscar.PlaceholderText = "Escribe el nombre, la especie o la raza de la mascota...";
+
+            // 2) Asteriscos rojos en los campos obligatorios
+            AgregarAsterisco(lblNombreMascota);
+            AgregarAsterisco(lblEspecie);
+            AgregarAsterisco(lblRaza);
+            AgregarAsterisco(lblEdad);
+
+            Label nota = new Label
+            {
+                Text = "* Campos obligatorios",
+                AutoSize = true,
+                ForeColor = Color.Firebrick,
+                Font = new Font("Segoe UI", 9F, FontStyle.Italic),
+                Location = new Point(380, 301)
+            };
+            Controls.Add(nota);
+
+            // 3) Solo letras en Nombre y Raza
+            _lblErrorNombre = CrearEtiquetaError(txtNombreMascota);
+            _lblErrorRaza = CrearEtiquetaError(txtRaza);
+
+            txtNombreMascota.KeyPress += SoloLetras_KeyPress;
+            txtRaza.KeyPress += SoloLetras_KeyPress;
+            txtNombreMascota.TextChanged += SoloLetras_TextChanged;
+            txtRaza.TextChanged += SoloLetras_TextChanged;
+
+            // 4) Indicador de "modo edición"
+            _lblModoEdicion = new Label
+            {
+                AutoSize = true,
+                Visible = false,
+                ForeColor = Color.FromArgb(255, 87, 0),
+                Font = new Font("Segoe UI", 9F, FontStyle.Bold),
+                Location = new Point(90, 335)
+            };
+            Controls.Add(_lblModoEdicion);
+        }
+
+        private void AgregarAsterisco(Label etiqueta)
+        {
+            Label asterisco = new Label
+            {
+                Text = "*",
+                AutoSize = true,
+                ForeColor = Color.Red,
+                BackColor = Color.Transparent,
+                Font = new Font(etiqueta.Font, FontStyle.Bold),
+                Location = new Point(etiqueta.Left + etiqueta.PreferredWidth - 4, etiqueta.Top)
+            };
+            etiqueta.Parent.Controls.Add(asterisco);
+            asterisco.BringToFront();
+        }
+
+        private Label CrearEtiquetaError(TextBox caja)
+        {
+            Label error = new Label
+            {
+                Text = "Solo se permiten letras.",
+                AutoSize = true,
+                Visible = false,
+                ForeColor = Color.Red,
+                BackColor = Color.Transparent,
+                Font = new Font("Segoe UI", 8F),
+                Location = new Point(caja.Left, caja.Bottom + 1)
+            };
+            caja.Parent.Controls.Add(error);
+            error.BringToFront();
+            return error;
+        }
+
+        private Label ErrorDe(TextBox caja)
+        {
+            return caja == txtNombreMascota ? _lblErrorNombre : _lblErrorRaza;
+        }
+
+        private void SoloLetras_KeyPress(object sender, KeyPressEventArgs e)
+        {
+            if (char.IsControl(e.KeyChar) || char.IsLetter(e.KeyChar) || e.KeyChar == ' ') return;
+
+            // Número o símbolo: se bloquea y se muestra el mensaje
+            e.Handled = true;
+            ErrorDe((TextBox)sender).Visible = true;
+            System.Media.SystemSounds.Beep.Play();
+        }
+
+        private void SoloLetras_TextChanged(object sender, EventArgs e)
+        {
+            TextBox caja = (TextBox)sender;
+            // Cubre también el caso de pegar texto con números
+            bool invalido = caja.Text.Length > 0 && !EsSoloLetras(caja.Text);
+            ErrorDe(caja).Visible = invalido;
+        }
+
+        // ---------- Modo edición (botón Editar) ----------
+
+        public void EntrarModoEdicion(string nombre)
+        {
+            btnGuardar.Text = "Actualizar";
+            _lblModoEdicion.Text = "Editando: " + nombre;
+            _lblModoEdicion.Visible = true;
+            _lblErrorNombre.Visible = false;
+            _lblErrorRaza.Visible = false;
+            txtNombreMascota.Focus();
+            txtNombreMascota.SelectAll();
+        }
+
+        public void SalirModoEdicion()
+        {
+            if (btnGuardar == null) return;
+            btnGuardar.Text = "Guardar";
+            _lblModoEdicion.Visible = false;
+            _lblErrorNombre.Visible = false;
+            _lblErrorRaza.Visible = false;
         }
 
         public TextBox Buscar => txtBuscar;
