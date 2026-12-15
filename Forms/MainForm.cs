@@ -128,10 +128,11 @@ namespace NaricesFriasUI.Forms
             vistaAdoptantes.Tabla.CellClick += GridRegistros_CellClick;
             vistaAdoptantes.EditarFilaSolicitado += fila =>
             {
-                if (fila.DataBoundItem != null)
+                if (fila.DataBoundItem is Adoptante adoptanteEditar)
                 {
-                    registroEditando = fila.DataBoundItem;
+                    registroEditando = adoptanteEditar;
                     CargarRegistroEnFormulario(registroEditando);
+                    vistaAdoptantes.EntrarModoEdicion(adoptanteEditar.Nombre);
                 }
             };
             vistaAdoptantes.EliminarFilaSolicitado += fila =>
@@ -325,6 +326,7 @@ namespace NaricesFriasUI.Forms
             txtBuscar = vistaAdoptantes.Buscar;
             gridRegistros = vistaAdoptantes.Tabla;
             registroEditando = null;
+            vistaAdoptantes.SalirModoEdicion();
         }
 
         private void PrepararVistaMascotas()
@@ -595,9 +597,48 @@ namespace NaricesFriasUI.Forms
                 if (seccionActual == "Adoptantes")
                 {
                     string nombre = LeerTexto("Nombre");
+                    string documentoTxt = LeerTexto("Documento");
+                    string telefonoTxt = LeerTexto("Telefono");
+                    string correoTxt = LeerTexto("Correo");
+
                     if (nombre == "")
                     {
-                        MostrarError("Escribe el nombre del adoptante.");
+                        MostrarError("Escribe el nombre completo del adoptante (campo obligatorio).");
+                        return;
+                    }
+                    if (!MascotasControl.EsSoloLetras(nombre))
+                    {
+                        MostrarError("El nombre solo puede contener letras.");
+                        return;
+                    }
+                    if (documentoTxt == "")
+                    {
+                        MostrarError("Escribe el carnet de identidad (campo obligatorio).");
+                        return;
+                    }
+                    if (!AdoptantesControl.EsCarnetValido(documentoTxt))
+                    {
+                        MostrarError("El carnet debe tener números y, al final, 2 letras opcionales. Ejemplo: 7894561 CB");
+                        return;
+                    }
+                    if (telefonoTxt == "")
+                    {
+                        MostrarError("Escribe el teléfono (campo obligatorio).");
+                        return;
+                    }
+                    if (!AdoptantesControl.EsTelefonoValido(telefonoTxt))
+                    {
+                        MostrarError("El teléfono debe tener 8 números y empezar con 6 o 7.");
+                        return;
+                    }
+                    if (correoTxt == "")
+                    {
+                        MostrarError("Escribe el correo electrónico (campo obligatorio).");
+                        return;
+                    }
+                    if (!AdoptantesControl.EsCorreoValido(correoTxt))
+                    {
+                        MostrarError("El correo electrónico no es válido. Ejemplo: nombre@gmail.com");
                         return;
                     }
 
@@ -763,6 +804,7 @@ namespace NaricesFriasUI.Forms
             }
             if (gridRegistros != null) gridRegistros.ClearSelection();
             if (seccionActual == "Mascotas") vistaMascotas.SalirModoEdicion();
+            if (seccionActual == "Adoptantes") vistaAdoptantes.SalirModoEdicion();
         }
 
         private void MostrarError(string mensaje)

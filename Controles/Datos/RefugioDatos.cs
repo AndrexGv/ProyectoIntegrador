@@ -405,6 +405,8 @@ namespace NaricesFriasUI.Controles.Datos
                     conexion.Open();
                     if (!ExisteTabla(conexion, "ADOPTANTE")) return lista;
 
+                    AsegurarColumnaCorreoAdoptante(conexion);
+
                     List<string> cols = ObtenerColumnas(conexion, "ADOPTANTE");
                     string sql = "SELECT * FROM ADOPTANTE;";
 
@@ -960,6 +962,74 @@ namespace NaricesFriasUI.Controles.Datos
                     cmdInsert.Parameters.AddWithValue(kv.Key, kv.Value);
                 return Convert.ToInt32(cmdInsert.ExecuteScalar());
             }
+        }
+
+        /// <summary>
+        /// Si la tabla ADOPTANTE todavía no tiene columna de correo, la crea y llena
+        /// correos de ejemplo (nombre.apellido@gmail.com). Solo actúa la primera vez.
+        /// </summary>
+        private void AsegurarColumnaCorreoAdoptante(MySqlConnection conexion)
+        {
+            try
+            {
+                List<string> cols = ObtenerColumnas(conexion, "ADOPTANTE");
+                bool tieneCorreo = cols.Any(c =>
+                {
+                    string l = c.ToLowerInvariant();
+                    return l.Contains("correo") || l.Contains("email") || l.Contains("mail");
+                });
+                if (tieneCorreo) return;
+
+                string colId = cols.Find(c => c.ToLowerInvariant() == "id_adoptante" || c.ToLowerInvariant() == "id");
+                string colNombre = cols.Find(c => c.ToLowerInvariant().Contains("nombre"));
+
+                using (MySqlCommand alter = new MySqlCommand("ALTER TABLE ADOPTANTE ADD COLUMN correo VARCHAR(100);", conexion))
+                {
+                    alter.ExecuteNonQuery();
+                }
+
+                if (colId == null || colNombre == null) return;
+
+                List<KeyValuePair<int, string>> adoptantes = new List<KeyValuePair<int, string>>();
+                using (MySqlCommand sel = new MySqlCommand($"SELECT {colId}, {colNombre} FROM ADOPTANTE;", conexion))
+                using (MySqlDataReader reader = sel.ExecuteReader())
+                {
+                    while (reader.Read())
+                    {
+                        if (reader.IsDBNull(0) || reader.IsDBNull(1)) continue;
+                        adoptantes.Add(new KeyValuePair<int, string>(Convert.ToInt32(reader.GetValue(0)), reader.GetString(1)));
+                    }
+                }
+
+                foreach (KeyValuePair<int, string> a in adoptantes)
+                {
+                    using (MySqlCommand upd = new MySqlCommand($"UPDATE ADOPTANTE SET correo = @correo WHERE {colId} = @id;", conexion))
+                    {
+                        upd.Parameters.AddWithValue("@correo", CorreoDeEjemplo(a.Value));
+                        upd.Parameters.AddWithValue("@id", a.Key);
+                        upd.ExecuteNonQuery();
+                    }
+                }
+            }
+            catch
+            {
+                // Si no se puede modificar la tabla (permisos, etc.), el programa sigue funcionando sin correos.
+            }
+        }
+
+        private static string CorreoDeEjemplo(string nombreCompleto)
+        {
+            string normal = (nombreCompleto ?? "").Trim().ToLowerInvariant().Normalize(System.Text.NormalizationForm.FormD);
+            System.Text.StringBuilder sb = new System.Text.StringBuilder();
+            foreach (char c in normal)
+            {
+                if (System.Globalization.CharUnicodeInfo.GetUnicodeCategory(c) == System.Globalization.UnicodeCategory.NonSpacingMark) continue;
+                if (c >= 'a' && c <= 'z') sb.Append(c);
+                else if (c == ' ' && sb.Length > 0 && sb[sb.Length - 1] != '.') sb.Append('.');
+            }
+            string usuario = sb.ToString().Trim('.');
+            if (usuario == "") usuario = "adoptante";
+            return usuario + "@gmail.com";
         }
 
         private bool ExisteTabla(MySqlConnection conexion, string tabla)
