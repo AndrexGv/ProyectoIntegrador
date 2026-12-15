@@ -33,6 +33,8 @@ namespace NaricesFriasUI.Forms
         private readonly CitasControl vistaCitas;
         private readonly ReportesControl vistaReportes;
         private readonly InsumosControl vistaInsumos;
+        private readonly DonacionesControl vistaDonaciones;
+        private Button btnDonaciones;
         private readonly Panel panelHost;
 
         private Dictionary<string, Control> campos = new Dictionary<string, Control>();
@@ -48,6 +50,7 @@ namespace NaricesFriasUI.Forms
         public MainForm(string usuario, string rol)
         {
             InitializeComponent();
+            CrearBotonDonaciones();
             this.usuario = usuario;
             this.rol = rol;
             if (!string.IsNullOrWhiteSpace(rol))
@@ -70,6 +73,7 @@ namespace NaricesFriasUI.Forms
             vistaCitas = new CitasControl();
             vistaReportes = new ReportesControl();
             vistaInsumos = new InsumosControl();
+            vistaDonaciones = new DonacionesControl { UsuarioActual = usuario };
 
             RecargarDatosDesdeBD();
             ConfigurarEventosDePantallas();
@@ -246,6 +250,14 @@ namespace NaricesFriasUI.Forms
                 return;
             }
 
+            if (boton == btnDonaciones)
+            {
+                seccionActual = "Donaciones";
+                MostrarVista(vistaDonaciones);
+                vistaDonaciones.Recargar();
+                return;
+            }
+
             string textoBoton = boton.Text.Trim();
             if (string.Equals(textoBoton, "Control Médico", StringComparison.OrdinalIgnoreCase) ||
                 string.Equals(textoBoton, "Control Medico", StringComparison.OrdinalIgnoreCase))
@@ -281,6 +293,32 @@ namespace NaricesFriasUI.Forms
                     vistaInsumos.RefrescarDesdeOtrasVentanas();
                     break;
             }
+        }
+
+        // Crea el botón DONACIONES del menú lateral, justo debajo de Control Médico
+        private void CrearBotonDonaciones()
+        {
+            btnDonaciones = new Button
+            {
+                BackColor = btnControlMedico.BackColor,
+                Cursor = Cursors.Hand,
+                Dock = DockStyle.Top,
+                FlatStyle = FlatStyle.Flat,
+                Font = btnControlMedico.Font,
+                ForeColor = Color.White,
+                Name = "btnDonaciones",
+                Padding = new Padding(20, 0, 0, 0),
+                Size = new Size(200, 48),
+                Text = "Donaciones",
+                TextAlign = ContentAlignment.MiddleLeft,
+                UseVisualStyleBackColor = false
+            };
+            btnDonaciones.FlatAppearance.BorderSize = 0;
+            btnDonaciones.FlatAppearance.MouseOverBackColor = btnControlMedico.FlatAppearance.MouseOverBackColor;
+            btnDonaciones.Click += BotonMenu_Click;
+
+            panelMenu.Controls.Add(btnDonaciones);
+            panelMenu.Controls.SetChildIndex(btnDonaciones, 0);
         }
 
         private void MostrarVista(UserControl vista)
